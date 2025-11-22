@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "buildCommand": null,
+  "outputDirectory": ".",
+  "routes": [
+    {
+      "src": "/",
+      "dest": "/apology.html"
+    },
+    {
+      "src": "/apology.html",
+      "dest": "/apology.html"
+    },
+    {
+      "src": "/letter.html",
+      "dest": "/letter.html"
+    }
+  ]
+}
+
