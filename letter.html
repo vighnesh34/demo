@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Letter to You 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #fff0f5 50%, #ffe4e6 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .floating-hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 30px;
+            opacity: 0.3;
+            animation: floatUp 8s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .letter-container {
+            background: #fff;
+            max-width: 700px;
+            width: 100%;
+            padding: 60px 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 1;
+            animation: slideIn 1s ease-out;
+            border: 3px solid #ffb6c1;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .letter-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px dashed #ffb6c1;
+        }
+
+        .letter-header h1 {
+            font-size: 2.5em;
+            color: #d63384;
+            margin-bottom: 10px;
+            font-family: 'Brush Script MT', cursive;
+        }
+
+        .date {
+            color: #888;
+            font-style: italic;
+            margin-top: 10px;
+        }
+
+        .letter-content {
+            line-height: 2;
+            font-size: 1.2em;
+            color: #333;
+            text-align: justify;
+            margin-bottom: 30px;
+        }
+
+        .letter-content p {
+            margin-bottom: 20px;
+            text-indent: 30px;
+        }
+
+        .signature {
+            text-align: right;
+            margin-top: 40px;
+            font-family: 'Brush Script MT', cursive;
+            font-size: 1.5em;
+            color: #d63384;
+        }
+
+        .decorative-hearts {
+            text-align: center;
+            margin: 30px 0;
+            font-size: 2em;
+            color: #ffb6c1;
+        }
+
+        .envelope-top {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-top: 20px solid #ffb6c1;
+        }
+
+        @media (max-width: 768px) {
+            .letter-container {
+                padding: 40px 30px;
+            }
+            
+            .letter-header h1 {
+                font-size: 2em;
+            }
+            
+            .letter-content {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="floatingHearts"></div>
+    
+    <div class="letter-container">
+        <div class="envelope-top"></div>
+        
+        <div class="letter-header">
+            <h1>My Dearest Love 💕</h1>
+            <div class="date" id="currentDate"></div>
+        </div>
+
+        <div class="decorative-hearts">💖 💕 💗 💓 💝</div>
+
+        <div class="letter-content">
+            <p>
+                heyyy babyyyyyyyyyyy!!!! its me vighnesh... your hubby.. im soso soooo sorryy i was busy and couldnt able to text you..i was gaming and its not a good reason ik..ik u are angry and sad but i just want you to know i love you soo soo muchhh.. even for 100 years i will have u in my heart.. i love you and im sorry for not replying.. i love you my pookie.. 
+            </p>
+        </div>
+
+        <div class="decorative-hearts">💘 ❤️ 💜 💙 💚</div>
+
+        <div class="signature">
+            Forever yours,<br>
+            <span style="font-size: 1.2em;">Your Lovely,<br> 💕 Vighnesh 💕</span>
+        </div>
+    </div>
+
+    <script>
+        // Set current date
+        const today = new Date();
+        const options = { year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('currentDate').textContent = today.toLocaleDateString('en-US', options);
+
+        // Create floating hearts
+        function createFloatingHearts() {
+            const container = document.getElementById('floatingHearts');
+            const hearts = ['💕', '💖', '💗', '💓', '💝', '💘', '❤️', '💜', '💙'];
+            
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 8 + 's';
+                heart.style.animationDuration = (Math.random() * 4 + 6) + 's';
+                container.appendChild(heart);
+            }
+        }
+
+        // Initialize on load
+        createFloatingHearts();
+    </script>
+</body>
+</html>
+
